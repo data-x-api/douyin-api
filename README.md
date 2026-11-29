@@ -2,7 +2,7 @@
 
 **抖音数据 API · 抖音评论采集 · 抖音视频播放量 · 抖音用户主页 · 抖音热搜榜 · 抖音指数（巨量算数）· 星图达人数据**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) 的抖音接口说明和能直接跑的脚本：44 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) 的抖音接口说明和能直接跑的脚本：45 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-douyin-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
@@ -23,7 +23,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/?ref=gh-douyin-api) | 按搜索词取一页抖音账号：账号编号、显示名、头像、粉丝数、作品数、获赞总数。 | $0.002 一次 |
 | [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history/?ref=gh-douyin-api) | 按一个关键词或一次 1 到 5 个关键词，加起止日期，取每个词在抖音上逐日的搜索指数和综合指数（巨量算数，也就是抖音指数），带本期、上期和去年同期的日均值。指数是平台算出的热度分，不是搜索次数；日期是中国时间（UTC+8）的自然日。 | $0.006 一次 |
 
-## 全部 44 个接口
+## 全部 45 个接口
 
 ### 视频、账号和评论
 
@@ -62,6 +62,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
+| [抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search/?ref=gh-douyin-api) | 按歌名、歌手或风格搜抖音音乐，一页约 10 首：音乐编号、名字、作者、时长、音频文件地址（多为 MP3）、封面、用它发过作品的人数、抖音是否把它标为商用音乐、是不是视频原声。 | $0.02 一次 | `douyin.music.search` |
 | [抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/?ref=gh-douyin-api) | 按音乐编号取一首抖音音乐：名字、作者、时长、音频文件地址（多为 MP3）、封面、抖音是否把它标为商用音乐（在抖音商用音乐库里）、是不是视频原声，以及用它发过作品的人数。音乐编号在视频的背景音乐里、音乐榜的 id 里。 | $0.002 一次 | `douyin.music.get` |
 
 ### 巨量算数（抖音指数）
@@ -245,4 +246,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 830e89056c23be6e、价格版本 40；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 69ca01375924c99b、价格版本 45；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
