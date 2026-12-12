@@ -188,6 +188,7 @@ curl -G "https://api.dataxapi.com/v1/douyin/videos/search" \
 | [quickstart.py](examples/quickstart.py) | 按关键词搜视频，存成 CSV（文案、作者、点赞、评论、分享、收藏） | `cd examples && python3 quickstart.py 露营装备 --pages 2` |
 | [keyword_index_csv.py](examples/keyword_index_csv.py) | 1 到 5 个关键词的抖音指数（巨量算数），每天一行导出 CSV | `cd examples && python3 keyword_index_csv.py 咖啡 露营 --since 2026-10-01 --until 2026-10-31` |
 | [video_metrics_csv.py](examples/video_metrics_csv.py) | 一批视频链接，导出此刻的播放数和点赞数 | `cd examples && python3 video_metrics_csv.py links.txt` |
+| [search_updates.py](examples/search_updates.py) | 同词查抖音视频和小红书笔记，列出新发布、首次看到的旧帖与未查完的页（[中英说明和离线演示 / Guide](examples/search_updates.md)） | `cd examples && python3 search_updates.py 咖啡 --max-spend 0.04` |
 
 更完整的小工具：
 
