@@ -53,7 +53,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 |---|---|---|---|
 | [抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/?ref=gh-douyin-api) | 取抖音的热点榜单：热搜榜、实时上升热点、话题热榜、热门搜索词或音乐榜，带名次和热度。 | $0.002 一次 | `douyin.trends.list` |
 | [抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/?ref=gh-douyin-api) | 按关键词取抖音搜索框里输入这个词时给的联想词（下拉补全），按抖音列出的顺序排，一次约 10 个。只有词和名次，没有指数。 | $0.02 一次 | `douyin.keywords.related` |
-| [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/?ref=gh-douyin-api) | 回看最近 1 至 168 小时的热词，默认 24 小时。每次最多 300 个词，给出首末上榜时间、采样次数和峰值，长时段可能不全。空结果不收费。 | $0.002 一次 | `douyin.trends.history.list` |
+| [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/?ref=gh-douyin-api) | 回看最近 1 至 168 小时的热词，默认 24 小时。每次最多 300 个词，给出首末上榜时间、采样次数和峰值，长时段可能不全。 | $0.002 一次 | `douyin.trends.history.list` |
 
 ### 直播
 
