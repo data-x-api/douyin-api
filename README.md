@@ -2,7 +2,7 @@
 
 **抖音数据 API · 抖音评论采集 · 抖音视频播放量 · 抖音用户主页 · 抖音热搜榜 · 抖音指数（巨量算数）· 星图达人数据**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) 的抖音接口说明和能直接跑的脚本：48 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) 的抖音接口说明和能直接跑的脚本：54 个接口，一把 Key，按次付费，$0.00115 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-douyin-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
@@ -23,7 +23,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/?ref=gh-douyin-api) | 按搜索词取一页抖音账号：账号编号、显示名、头像、粉丝数、作品数、获赞总数。 | $0.002 一次 |
 | [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history/?ref=gh-douyin-api) | 按一个关键词或一次 1 到 5 个关键词，加起止日期，取每个词在抖音上逐日的搜索指数和综合指数（巨量算数，也就是抖音指数），带本期、上期和去年同期的日均值。指数是平台算出的热度分，不是搜索次数；日期是中国时间（UTC+8）的自然日。 | $0.006 一次 |
 
-## 全部 48 个接口
+## 全部 54 个接口
 
 ### 视频、账号和评论
 
@@ -44,6 +44,8 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/?ref=gh-douyin-api) | 按视频编号取抖音在这条视频旁边推荐的一批相关视频：文案、作者、互动数。推荐结果每次可能不同。 | $0.002 一次 | `douyin.videos.related` |
 | [抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/?ref=gh-douyin-api) | 按搜索词取一页抖音话题（挑战）：话题编号、名称、简介、播放数、参与人数。拿到编号后可以取话题下的视频。 | $0.02 一次 | `douyin.hashtags.search` |
 | [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/?ref=gh-douyin-api) | 给一条抖音视频或图文的编号、链接或分享口令，返回它的全部文件地址：无水印视频的各档清晰度（另给一个平台的播放跳转地址）、封面、背景音乐、图文每张图的 JPEG 和实况图视频。地址不用带请求头，签名里写了过期时间的都给出 expires_at，过期了再调一次即可。 | $0.002 一次 | `douyin.videos.media.get` |
+| [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/?ref=gh-douyin-api) | 一次查最多 20 条视频或图文的作者和互动数据，逐个标明结果。只按成功的不同作品收费，有单次最低价。 | 每条 $0.00115，一次最多 $0.023 | `douyin.videos.batch.get` |
+| [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/?ref=gh-douyin-api) | 一次查最多 20 位作者的资料和粉丝数，逐个标明结果。只按成功的不同作者收费，有单次最低价。 | 每条 $0.00115，一次最多 $0.023 | `douyin.users.batch.get` |
 
 ### 热榜和搜索词
 
@@ -51,6 +53,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 |---|---|---|---|
 | [抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/?ref=gh-douyin-api) | 取抖音的热点榜单：热搜榜、实时上升热点、话题热榜、热门搜索词或音乐榜，带名次和热度。 | $0.002 一次 | `douyin.trends.list` |
 | [抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/?ref=gh-douyin-api) | 按关键词取抖音搜索框里输入这个词时给的联想词（下拉补全），按抖音列出的顺序排，一次约 10 个。只有词和名次，没有指数。 | $0.02 一次 | `douyin.keywords.related` |
+| [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/?ref=gh-douyin-api) | 回看最近 1 至 168 小时的热词，默认 24 小时。每次最多 300 个词，给出首末上榜时间、采样次数和峰值，长时段可能不全。空结果不收费。 | $0.002 一次 | `douyin.trends.history.list` |
 
 ### 直播
 
@@ -112,6 +115,9 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/?ref=gh-douyin-api) | 按关键词搜抖音商城的商品，可按综合、销量、价格从低到高或从高到低排：商品编号、标题、卡片价（人民币）、主图、店铺编号，以及这张卡片是普通商品、视频带货还是直播带货（带视频或直播间编号）。 | $0.025 一次 | `douyin.shop.products.search` |
 | [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/?ref=gh-douyin-api) | 按商品编号或商品链接取抖音商城的一件商品：标题、现价和原价（人民币）、已售件数、评价数、主图和详情图、店铺、规格选项、商品属性、保障服务、运费和发货地。 | $0.025 一次 | `douyin.shop.products.get` |
 | [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/?ref=gh-douyin-api) | 按商品编号或商品链接一页一页取抖音商城一件商品的买家评价，可按综合或最新排，可只看好评、中评、差评、带图视频或有追评的：正文、评价时间、买的规格、晒图、好中差评、有用数、浏览数、追评和商家回复。 | $0.025 一次 | `douyin.shop.products.reviews.list` |
+| [抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/?ref=gh-douyin-api) | 用直播间网址里的数字查这个抖音直播间：是否开播、标题、主播和在线人数。 | $0.002 一次 | `douyin.live.rooms.get` |
+| [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/?ref=gh-douyin-api) | 用音乐编号列出用了这段音乐的抖音视频和图文：文案、作者、点赞、评论、收藏和分享数。 | $0.002 一次 | `douyin.tracks.videos.list` |
+| [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/?ref=gh-douyin-api) | 把问题交给抖音的 AI 搜索，取回回答全文，回答里列出的抖音视频一并给出来源链接。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.03036 一次 | `douyin.ai_search.get` |
 
 ## 真实返回长什么样
 
@@ -249,10 +255,10 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 Douyin API: videos, comments, accounts, hot lists, the trend index (巨量算数) and Xingtu (星图) creator data, through one key, paid per call.
 
-No platform account, cookie or QR login. Paid per call from $0.002; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-douyin-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-douyin-api) · MCP: `https://api.dataxapi.com/mcp`.
+No platform account, cookie or QR login. Paid per call from $0.00115; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-douyin-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-douyin-api) · MCP: `https://api.dataxapi.com/mcp`.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
