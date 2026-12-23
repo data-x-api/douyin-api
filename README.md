@@ -40,7 +40,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/?ref=gh-douyin-api) | 按评论编号和它所在的视频编号取一页这条评论下的回复：正文、回复者、点赞数、发布时间。 | $0.002 一次 | `douyin.comments.replies.list` |
 | [抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/?ref=gh-douyin-api) | 按话题编号取一页带这个话题的抖音视频，可按综合、最多点赞或最新发布排序：文案、作者、互动数、发布时间。 | $0.002 一次 | `douyin.hashtags.videos.list` |
 | [抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/?ref=gh-douyin-api) | 按抖音账号的数字编号取最近 7 天或 30 天的变化（巨量算数）：净增粉丝、新增点赞、评论、分享和发布数，各自和上一个周期相比的变化比例，以及现在的总数；一次最多 5 个账号。给的是一个周期的合计，不是逐日序列。 | $0.002 一次 | `douyin.users.history` |
-| [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/?ref=gh-douyin-api) | 给一条抖音视频的链接、分享文案或编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同标题、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.002 一次 | `douyin.videos.transcript.get` |
+| [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/?ref=gh-douyin-api) | 给一条抖音视频的链接、分享文案或编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同标题、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.002 一次，另按视频每分钟 $0.0038 | `douyin.videos.transcript.get` |
 | [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/?ref=gh-douyin-api) | 按视频编号取抖音在这条视频旁边推荐的一批相关视频：文案、作者、互动数。推荐结果每次可能不同。 | $0.002 一次 | `douyin.videos.related` |
 | [抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/?ref=gh-douyin-api) | 按搜索词取一页抖音话题（挑战）：话题编号、名称、简介、播放数、参与人数。拿到编号后可以取话题下的视频。 | $0.02 一次 | `douyin.hashtags.search` |
 | [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/?ref=gh-douyin-api) | 给一条抖音视频或图文的编号、链接或分享口令，返回它的全部文件地址：无水印视频的各档清晰度（另给一个平台的播放跳转地址）、封面、背景音乐、图文每张图的 JPEG 和实况图视频。地址不用带请求头，签名里写了过期时间的都给出 expires_at，过期了再调一次即可。 | $0.002 一次 | `douyin.videos.media.get` |
@@ -60,6 +60,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
 | [抖音直播搜索](https://dataxapi.com/zh/apis/douyin/lives/search/?ref=gh-douyin-api) | 按抖音号或昵称找主播，看此刻是否在直播：账号编号、抖音号、昵称、头像、粉丝数、是否在播，在播的给直播的房间编号和标题。按内容词（如“游戏”）一般搜不到。 | $0.02 一次 | `douyin.lives.search` |
+| [抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/?ref=gh-douyin-api) | 用直播间网址里的数字查这个抖音直播间：是否开播、标题、主播和在线人数。 | $0.002 一次 | `douyin.live.rooms.get` |
 
 ### 音乐
 
@@ -67,6 +68,21 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 |---|---|---|---|
 | [抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search/?ref=gh-douyin-api) | 按歌名、歌手或风格搜抖音音乐，一页约 10 首：音乐编号、名字、作者、时长、音频文件地址（多为 MP3）、封面、用它发过作品的人数、抖音是否把它标为商用音乐、是不是视频原声。 | $0.02 一次 | `douyin.music.search` |
 | [抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/?ref=gh-douyin-api) | 按音乐编号取一首抖音音乐：名字、作者、时长、音频文件地址（多为 MP3）、封面、抖音是否把它标为商用音乐（在抖音商用音乐库里）、是不是视频原声，以及用它发过作品的人数。音乐编号在视频的背景音乐里、音乐榜的 id 里。 | $0.002 一次 | `douyin.music.get` |
+| [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/?ref=gh-douyin-api) | 用音乐编号列出用了这段音乐的抖音视频和图文：文案、作者、点赞、评论、收藏和分享数。 | $0.002 一次 | `douyin.tracks.videos.list` |
+
+### 抖音商城
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/?ref=gh-douyin-api) | 按关键词搜抖音商城的商品，可按综合、销量、价格从低到高或从高到低排：商品编号、标题、卡片价（人民币）、主图、店铺编号，以及这张卡片是普通商品、视频带货还是直播带货（带视频或直播间编号）。 | $0.025 一次 | `douyin.shop.products.search` |
+| [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/?ref=gh-douyin-api) | 按商品编号或商品链接取抖音商城的一件商品：标题、现价和原价（人民币）、已售件数、评价数、主图和详情图、店铺、规格选项、商品属性、保障服务、运费和发货地。 | $0.025 一次 | `douyin.shop.products.get` |
+| [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/?ref=gh-douyin-api) | 按商品编号或商品链接一页一页取抖音商城一件商品的买家评价，可按综合或最新排，可只看好评、中评、差评、带图视频或有追评的：正文、评价时间、买的规格、晒图、好中差评、有用数、浏览数、追评和商家回复。 | $0.025 一次 | `douyin.shop.products.reviews.list` |
+
+### 抖音 AI 搜索
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/?ref=gh-douyin-api) | 把问题交给抖音的 AI 搜索，取回回答全文，回答里列出的抖音视频一并给出来源链接。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.03036 起，选项全开一次最多 $0.0762 | `douyin.ai_search.get` |
 
 ### 巨量算数（抖音指数）
 
@@ -107,17 +123,6 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 |---|---|---|---|
 | [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/?ref=gh-douyin-api) | 抖音用户视频的备用版，原接口取不到时改调：参数和返回相同，价格更高。 | $0.03 一次 | `douyin.backup.users.videos.list` |
 | [抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/?ref=gh-douyin-api) | 抖音视频搜索的备用版，原接口取不到时改调：参数和返回相同，价格更高。 | $0.03 一次 | `douyin.backup.videos.search` |
-
-### 其他
-
-| 接口 | 拿到什么 | 价格 | 编号 |
-|---|---|---|---|
-| [抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/?ref=gh-douyin-api) | 按关键词搜抖音商城的商品，可按综合、销量、价格从低到高或从高到低排：商品编号、标题、卡片价（人民币）、主图、店铺编号，以及这张卡片是普通商品、视频带货还是直播带货（带视频或直播间编号）。 | $0.025 一次 | `douyin.shop.products.search` |
-| [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/?ref=gh-douyin-api) | 按商品编号或商品链接取抖音商城的一件商品：标题、现价和原价（人民币）、已售件数、评价数、主图和详情图、店铺、规格选项、商品属性、保障服务、运费和发货地。 | $0.025 一次 | `douyin.shop.products.get` |
-| [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/?ref=gh-douyin-api) | 按商品编号或商品链接一页一页取抖音商城一件商品的买家评价，可按综合或最新排，可只看好评、中评、差评、带图视频或有追评的：正文、评价时间、买的规格、晒图、好中差评、有用数、浏览数、追评和商家回复。 | $0.025 一次 | `douyin.shop.products.reviews.list` |
-| [抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/?ref=gh-douyin-api) | 用直播间网址里的数字查这个抖音直播间：是否开播、标题、主播和在线人数。 | $0.002 一次 | `douyin.live.rooms.get` |
-| [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/?ref=gh-douyin-api) | 用音乐编号列出用了这段音乐的抖音视频和图文：文案、作者、点赞、评论、收藏和分享数。 | $0.002 一次 | `douyin.tracks.videos.list` |
-| [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/?ref=gh-douyin-api) | 把问题交给抖音的 AI 搜索，取回回答全文，回答里列出的抖音视频一并给出来源链接。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.03036 一次 | `douyin.ai_search.get` |
 
 ## 真实返回长什么样
 
@@ -261,4 +266,4 @@ No platform account, cookie or QR login. Paid per call from $0.00115; errors are
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
