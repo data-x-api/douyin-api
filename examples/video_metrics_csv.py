@@ -17,7 +17,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, cell, need_key
 
 SOURCE = "gh-douyin-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -51,7 +51,7 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for n, line in enumerate(lines, 1):
-            row = {"输入": line.strip()}
+            row = {"输入": cell(line.strip())}
             try:
                 item = api.call("douyin.videos.metrics", **target(line))["data"]["item"]
                 metrics = item.get("metrics") or {}

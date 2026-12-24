@@ -16,7 +16,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, cell, need_key
 
 SOURCE = "gh-douyin-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -51,7 +51,7 @@ def main() -> None:
         for point in item.get("points") or []:
             rows.append({
                 "日期": (point.get("date") or "")[:10],
-                "关键词": item.get("keyword"),
+                "关键词": cell(item.get("keyword")),
                 "搜索指数": point.get("search_index"),
                 "综合指数": point.get("composite_index"),
             })
