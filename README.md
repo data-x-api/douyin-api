@@ -204,6 +204,7 @@ curl -G "https://api.dataxapi.com/v1/douyin/videos/search" \
 更完整的小工具：
 
 - [data-x-api/social-media-monitor](https://github.com/data-x-api/social-media-monitor)：每天自动盯抖音同行账号、关键词和作品，有新的、涨得快的推到飞书、企业微信、钉钉
+- [data-x-api/bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)：一批视频链接或一个博主最近 N 条，批量转成逐字稿，可以和小红书、B 站混着贴
 - [data-x-api/douyin-index-api](https://github.com/data-x-api/douyin-index-api)：抖音指数和关联词导出 CSV 的完整小工具
 
 ## 接进 AI（MCP）
@@ -441,4 +442,4 @@ No. It is a heat score the platform works out, good for comparing a keyword with
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 d69fbdc8cca29173、价格版本 141；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 4e34a985f1009b3f、价格版本 144；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
