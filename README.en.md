@@ -43,6 +43,49 @@ for item in result["data"]["items"]:
 print(result["meta"]["billing"]["amount"])
 ```
 
+## Which Douyin creator posts are still gaining engagement?
+
+For a weekly creator report on Dec 26, 2026, we used DataXAPI to pull one public page per Douyin creator (`douyin.users.videos.list`, 3 × $0.002). We took the three newest posts per page and refreshed likes and comments in one `douyin.videos.batch.get` call (9 × $0.00115). The first CSV cost $0.01635. The cap per run is $0.029, including up to $0.023 for the batch.
+
+The pages held 4, 20 and 23 posts. Here is one masked row per creator. Week one sets the baseline. Next week the script checks last week’s picks again, even if they drop off page one. It matches creator and post IDs and subtracts the previous counts. At most 18 posts go into the batch. Missing counts stay blank.
+
+| Post | Likes | Comments | Change in likes |
+| --- | --- | --- | --- |
+| A1 | 6 | 0 | — |
+| B1 | 2743 | 169 | — |
+| C1 | 48 | 2 | — |
+
+Use Python 3.9+ and set `DATAXAPI_API_KEY`. Run `git clone https://github.com/data-x-api/douyin-api.git` once and work from the `douyin-api` directory. Omit `--yes` for a free estimate.
+
+Put up to three Douyin `sec_uid` values starting with MS4w in `creators.txt`, one per line. Xingtu IDs won’t work. Keep the CSV intact and run the command yourself next week on the same day in the same folder. You get one snapshot per calendar week.
+
+`python3 examples/creator_week.py creators.txt --english --yes`
+
+Ask your AI “Use DataXAPI to pull one page per creator. Batch the newest three from each with last week’s picks. Show changes in likes and comments by post, with links. Cap spending at $0.029.”
+
+A post gets one more check after it leaves the newest three. Skip this sample if you need to track specific placements indefinitely, verify sponsorship or attribute sales.
+
+## Which new brand mentions on Douyin and RedNote should I open first?
+
+On Dec 26, 2026 we used DataXAPI to search for 瑞幸咖啡 (Luckin Coffee) over the past week, newest first. One page of `douyin.videos.search` and one of `xiaohongshu.notes.search` cost $0.02 each. Deduplicating by platform and post ID left 6 Douyin videos and 20 RedNote posts with timestamps, engagement and original links. We spent $0.04, the cap for this run.
+
+Rank each platform separately by likes plus comments, then open the top two to check relevance. Links are masked here. The script prints the table to your terminal and saves no posts.
+
+| Platform | Posted UTC | Likes | Comments | Link |
+| --- | --- | --- | --- | --- |
+| Douyin | 12-25 08:22 | 532 | 53 | A |
+| Douyin | 12-25 09:01 | 9 | 2 | B |
+| RedNote | 12-26 01:52 | 9 | 8 | C |
+| RedNote | 12-25 23:05 | 7 | 0 | D |
+
+Use Python 3.9+ and set `DATAXAPI_API_KEY`. Run `git clone https://github.com/data-x-api/douyin-api.git` once and work from the `douyin-api` directory. Omit `--yes` for a free estimate.
+
+Substitute your own brand and rerun the command yourself next week. These one-page samples can overlap. Don’t use them to estimate total mentions or share of voice.
+
+`python3 examples/brand_week.py "瑞幸咖啡" --english --yes`
+
+Ask your AI “Use DataXAPI to search one page per platform for this brand on Douyin and RedNote over the past week. Deduplicate by platform and ID. Show the top two by likes plus comments on each with timestamps and links. Save no posts. Spend up to $0.04.”
+
 ## What you get
 
 A real call of 2026-12-25, `douyin.videos.search` with `query=露营装备`: 7 items for $0.02. Some of them:

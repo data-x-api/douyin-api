@@ -54,6 +54,49 @@ print(result["meta"]["billing"]["amount"])
 | [video_metrics_csv.py](examples/video_metrics_csv.py) | 一批视频链接，导出此刻的播放数和点赞数 | `cd examples && python3 video_metrics_csv.py links.txt` |
 | [search_updates.py](examples/search_updates.py) | 同词查抖音视频和小红书笔记，列出新发布、首次看到的旧帖与未查完的页（[中英说明和离线演示 / Guide](examples/search_updates.md)） | `cd examples && python3 search_updates.py 咖啡 --max-spend 0.04` |
 
+## 每周交抖音达人投放表，怎么知道哪条还在涨？
+
+2026-12-26 用 DataXAPI 做投放周表，3 个抖音账号各取一页公开作品（`douyin.users.videos.list`，3 × $0.002），按发布时间各选最近 3 条，合并调用 1 次 `douyin.videos.batch.get` 查赞评（9 × $0.00115）。首周 CSV 实扣 $0.01635，每轮预算上限 $0.029，含最多 $0.023 的一批详情。
+
+3 页分别有 4、20、23 条。下表各摘一条，账号和作品用代号。第一周没有上周值，变化留空。下周会重查上次入选的作品，即使它已掉出首页。按账号和作品编号对齐，分别减去上周的赞和评论。新旧合并最多 18 条，缺数不补零。
+
+| 作品 | 赞 | 评论 | 较上周增赞 |
+| --- | --- | --- | --- |
+| A1 | 6 | 0 | — |
+| B1 | 2743 | 169 | — |
+| C1 | 48 | 2 | — |
+
+准备 Python 3.9+，设置环境变量 `DATAXAPI_API_KEY`。首次执行 `git clone https://github.com/data-x-api/douyin-api.git`，进入 `douyin-api` 目录。去掉 `--yes` 只看预算。
+
+在 `creators.txt` 每行放一个抖音 `sec_uid`（MS4w 开头，最多 3 个，不能填星图编号）。保留原始 CSV，下周同一天在同一目录自己重跑。每周一到周日只写一张表。
+
+`python3 examples/creator_week.py creators.txt --yes`
+
+可以直接问 AI “用 DataXAPI 查这三个号各一页，把最近三条和上周入选的作品合成一批，按作品算赞评变化，保留原链，最多 $0.029。”
+
+每条作品离开该账号最近 3 条后只再跟一周。不适合长期盯指定作品、认定付费合作或核算成交回报。
+
+## 同一品牌在抖音和小红书有哪些新帖值得点开？
+
+2026-12-26 用 DataXAPI 搜同一个品牌词“瑞幸咖啡”，限定近一周、最新在前。抖音 `douyin.videos.search` 和小红书 `xiaohongshu.notes.search` 各 1 页、各 $0.02，按平台和作品编号去重后得到 6 条视频、20 篇笔记。时间、赞评和原链同表显示，实扣 $0.04，每次最多 $0.04。
+
+各平台内按赞与评论之和排序，先点开前两条核对是不是在谈这家品牌。这里只展示各两行，原链已遮掉。数据只在终端显示，不保存笔记。
+
+| 来源 | 发布时间 UTC | 赞 | 评论 | 原链 |
+| --- | --- | --- | --- | --- |
+| 抖音 | 12-25 08:22 | 532 | 53 | A |
+| 抖音 | 12-25 09:01 | 9 | 2 | B |
+| 小红书 | 12-26 01:52 | 9 | 8 | C |
+| 小红书 | 12-25 23:05 | 7 | 0 | D |
+
+准备 Python 3.9+，设置环境变量 `DATAXAPI_API_KEY`。首次执行 `git clone https://github.com/data-x-api/douyin-api.git`，进入 `douyin-api` 目录。去掉 `--yes` 只看预算。
+
+换成你的品牌词，下周自己重跑同一命令。每次都是近七天的一页抽样，可能与上次重叠。需要计算全网声量或平台份额时不适用。
+
+`python3 examples/brand_week.py "瑞幸咖啡" --yes`
+
+可以直接问 AI “用 DataXAPI 在抖音、小红书各搜一页这个品牌近一周的新帖，按平台和编号去重，按赞评之和列出各自最值得点开的两条，带时间和原链。不要存笔记，最多 $0.04。”
+
 ## 真实返回长什么样
 
 2026-12-25 真跑的一次抖音视频搜索（`douyin.videos.search`，`query=露营装备`），返回 7 条，花了 $0.02。其中几条：
