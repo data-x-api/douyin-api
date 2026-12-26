@@ -246,25 +246,25 @@ No. It is a heat score the platform works out, good for comparing a keyword with
 
 ### How do I collect Douyin data? The creator center, the open platform, scrapers and data APIs
 
-5 ways: your own account's numbers are in Douyin's creator center; the open platform gives only an authorising account's own data; keyword and brand heat is in Ocean Engine's index (巨量算数); for other people's public videos, comments and accounts, in quantity or on a schedule, write a scraper or use a data API. With DataXAPI a video's data is $0.002 and a page of 20 comments $0.002, with no Douyin account of yours.
+5 ways: your own account's numbers are in Douyin's creator center; the open platform gives only an authorising account's own data; keyword and brand heat is in Ocean Engine's index (巨量算数); for other people's public videos, comments and accounts, in quantity or on a schedule, write a scraper or use a data API. With DataXAPI a video's data is $0.002 and a page of 20 comments $0.002, with no Douyin account of yours. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/how-to-collect-douyin-data/?ref=gh-douyin-api
 
 ### Does Douyin Xingtu have an API? What the official one reads, and how to read any creator
 
-2 kinds of API: Ocean Engine's open platform has Xingtu endpoints that, with the account's authorisation, read a client's own tasks, orders and post-campaign reports. To read any creator's rates, audience and figures, DataXAPI has Xingtu endpoints for creators and videos, the search at $0.004 a page, with no authorisation.
+2 kinds of API: Ocean Engine's open platform has Xingtu endpoints that, with the account's authorisation, read a client's own tasks, orders and post-campaign reports. To read any creator's rates, audience and figures, DataXAPI has Xingtu endpoints for creators and videos, the search at $0.004 a page, with no authorisation. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/douyin-xingtu-api/?ref=gh-douyin-api
 
 ### How do I check a keyword's heat on Douyin and Xiaohongshu before advertising?
 
-2 official indexes answer it: on Douyin, the trend index (巨量算数); on Xiaohongshu, the search index in PGY (蒲公英). Both can be looked up by hand on their own sites. For dozens of keywords or a regular check, DataXAPI reads both on one key, at $0.006 for up to 5 Douyin keywords and $0.04 for one Xiaohongshu keyword.
+2 official indexes answer it: on Douyin, the trend index (巨量算数); on Xiaohongshu, the search index in PGY (蒲公英). Both can be looked up by hand on their own sites. For dozens of keywords or a regular check, DataXAPI reads both on one key, at $0.006 for up to 5 Douyin keywords and $0.04 for one Xiaohongshu keyword. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/douyin-xiaohongshu-keyword-heat/?ref=gh-douyin-api
 
 ### Will using a data API get my Xiaohongshu or Douyin account banned?
 
-A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours.
+A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/will-data-api-get-my-account-banned/?ref=gh-douyin-api
 
@@ -290,4 +290,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>
