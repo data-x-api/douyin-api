@@ -19,6 +19,15 @@ The Douyin API from DataXAPI searches Douyin (the Chinese TikTok) videos by keyw
 | A creator's ad rates on Xingtu (星图) | [`douyin.xingtu.creators.rates.get`](https://dataxapi.com/apis/douyin/xingtu/creators/rates/get/?ref=gh-douyin-api) | $0.04 a call | [Read](https://dataxapi.com/guides/douyin-xingtu-creator-rates/) |
 | The hot search list now | [`douyin.trends.list`](https://dataxapi.com/apis/douyin/trends/list/?ref=gh-douyin-api) | $0.002 a call |  |
 
+## No code: export free on the site
+
+Open the page, paste a link and save the CSV. **No sign-up**, free, with a daily limit:
+
+- [Douyin comment export](https://dataxapi.com/tools/douyin-comment-export/?ref=gh-douyin-api): the first 100
+- [Douyin creator video export](https://dataxapi.com/tools/douyin-creator-videos-export/?ref=gh-douyin-api): the latest 40
+
+To export while you browse, use the [browser extension](https://dataxapi.com/tools/browser-extension/?ref=gh-douyin-api): one click saves comments, posts and search results to Excel, pay per use past the free part.
+
 ## Quick start
 
 [Create a key](https://dataxapi.com/signin/?button=gh-douyin-api), put it in `DATAXAPI_API_KEY`, then:
@@ -290,4 +299,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>
