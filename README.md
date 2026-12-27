@@ -316,4 +316,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 974cce55a7e1570e、价格版本 184；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
