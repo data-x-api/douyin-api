@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 The Douyin API from DataXAPI searches Douyin (the Chinese TikTok) videos by keyword and reads any public account, video, comment thread or hot list as JSON. It also has the Douyin trend index (巨量算数) and Xingtu (星图) creator rates. There are 54 endpoints from $0.002 a call, and you need no Douyin account, Chinese phone number or cookie. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-douyin-api) ($0.10 of free trial credit, up to 50 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-douyin-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-douyin-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-douyin-api) ($0.10 of free trial credit, up to 50 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-douyin-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-douyin-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -18,6 +18,20 @@ The Douyin API from DataXAPI searches Douyin (the Chinese TikTok) videos by keyw
 | Daily search interest of a keyword (巨量算数) | [`douyin.index.keywords.history`](https://dataxapi.com/apis/douyin/index/keywords/history/?ref=gh-douyin-api) | $0.006 a call | [Read](https://dataxapi.com/guides/douyin-keyword-trends/) |
 | A creator's ad rates on Xingtu (星图) | [`douyin.xingtu.creators.rates.get`](https://dataxapi.com/apis/douyin/xingtu/creators/rates/get/?ref=gh-douyin-api) | $0.04 a call | [Read](https://dataxapi.com/guides/douyin-xingtu-creator-rates/) |
 | The hot search list now | [`douyin.trends.list`](https://dataxapi.com/apis/douyin/trends/list/?ref=gh-douyin-api) | $0.002 a call |  |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-douyin-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> What is on the Douyin hot list right now, and which entries are about travel?
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## No code: export free on the site
 
@@ -214,7 +228,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
