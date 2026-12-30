@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-The Douyin API from DataXAPI searches Douyin (the Chinese TikTok) videos by keyword and reads any public account, video, comment thread or hot list as JSON. It also has the Douyin trend index (巨量算数) and Xingtu (星图) creator rates. There are 54 endpoints from $0.002 a call, and you need no Douyin account, Chinese phone number or cookie. Errors are not charged.
+The Douyin API from DataXAPI searches Douyin (the Chinese TikTok) videos by keyword and reads any public account, video, comment thread or hot list as JSON. It also has the Douyin trend index (巨量算数) and Xingtu (星图) creator rates. There are 56 endpoints from $0.002 a call, and you need no Douyin account, Chinese phone number or cookie. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-douyin-api) ($0.10 of free trial credit, up to 50 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-douyin-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-douyin-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -125,7 +125,7 @@ Fields of each item: `id`, `url`, `type`, `title`, `text`, `lang`, `published_at
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 54 endpoints
+## All 56 endpoints
 
 ### Videos, accounts and comments
 
@@ -146,6 +146,8 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/?ref=gh-douyin-api) | Get the batch of videos Douyin recommends beside a video, by its ID: caption, author, engagement counts. The recommendations may differ from call to call. | $0.002 a call | `douyin.videos.related` |
 | [Douyin hashtag search](https://dataxapi.com/apis/douyin/hashtags/search/?ref=gh-douyin-api) | Search Douyin hashtags (challenges) by terms, a page at a time: the hashtag's ID, name, description, views and people taking part. With the ID, list the videos under it. | $0.02 a call | `douyin.hashtags.search` |
 | [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get/?ref=gh-douyin-api) | Give a Douyin video or image post by ID, link or share text and get the address of every file it has: the video without watermark in each quality (with the platform's play address beside it), the cover, the background music, and each picture of an image post as a JPEG with its live photo video. The addresses need no headers; where a signature says when one expires, expires_at says so, and another call gives new ones. | $0.002 a call | `douyin.videos.media.get` |
+| [Douyin hot video comment keywords](https://dataxapi.com/apis/douyin/videos/comment_keywords/list/?ref=gh-douyin-api) | Rank comment keywords on a hot video by relative weight. | $0.0025 a call | `douyin.videos.comment_keywords.list` |
+| [Douyin hot video likes by province](https://dataxapi.com/apis/douyin/videos/like_provinces/list/?ref=gh-douyin-api) | Get provincial shares of likes on one hot video. | $0.003 a call | `douyin.videos.like_provinces.list` |
 | [Douyin posts in bulk](https://dataxapi.com/apis/douyin/videos/batch/get/?ref=gh-douyin-api) | Get authors and engagement for up to 20 posts, with an outcome per input. Pay per distinct post delivered, subject to a minimum. | $0.00115 an item, at most $0.023 a call | `douyin.videos.batch.get` |
 | [Douyin creator profiles in bulk](https://dataxapi.com/apis/douyin/users/batch/get/?ref=gh-douyin-api) | Get up to 20 creator profiles and follower counts with an outcome per input. Pay per distinct creator delivered, subject to a minimum. | $0.00115 an item, at most $0.023 a call | `douyin.users.batch.get` |
 
@@ -287,7 +289,7 @@ The whole answer: https://dataxapi.com/answers/douyin-xiaohongshu-keyword-heat/?
 
 ### Will using a data API get my Xiaohongshu or Douyin account banned?
 
-A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
+A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/will-data-api-get-my-account-banned/?ref=gh-douyin-api
 
@@ -315,4 +317,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 1de0c4eb5998179e, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-douyin-api) has the current ones.</sub>

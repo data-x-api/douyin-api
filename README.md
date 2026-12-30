@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-用代码或 AI 取抖音的公开数据：按关键词搜视频，取任意账号的全部作品、任意视频的播放量和评论、热榜、巨量算数关键词指数、星图达人报价。54 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) Key 都能调，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+用代码或 AI 取抖音的公开数据：按关键词搜视频，取任意账号的全部作品、任意视频的播放量和评论、热榜、巨量算数关键词指数、星图达人报价。56 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-douyin-api) Key 都能调，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 50 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-douyin-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -136,7 +136,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 54 个接口
+## 全部 56 个接口
 
 ### 视频、账号和评论
 
@@ -157,6 +157,8 @@ print(result["meta"]["billing"]["amount"])
 | [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/?ref=gh-douyin-api) | 按视频编号取抖音在这条视频旁边推荐的一批相关视频：文案、作者、互动数。推荐结果每次可能不同。 | $0.002 一次 | `douyin.videos.related` |
 | [抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/?ref=gh-douyin-api) | 按搜索词取一页抖音话题（挑战）：话题编号、名称、简介、播放数、参与人数。拿到编号后可以取话题下的视频。 | $0.02 一次 | `douyin.hashtags.search` |
 | [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/?ref=gh-douyin-api) | 给一条抖音视频或图文的编号、链接或分享口令，返回它的全部文件地址：无水印视频的各档清晰度（另给一个平台的播放跳转地址）、封面、背景音乐、图文每张图的 JPEG 和实况图视频。地址不用带请求头，签名里写了过期时间的都给出 expires_at，过期了再调一次即可。 | $0.002 一次 | `douyin.videos.media.get` |
+| [抖音热门视频评论关键词](https://dataxapi.com/zh/apis/douyin/videos/comment_keywords/list/?ref=gh-douyin-api) | 查一条热门视频的评论分词与权重，用权重比较话题热度，不把它当作评论条数。 | $0.0025 一次 | `douyin.videos.comment_keywords.list` |
+| [抖音热门视频点赞者省份分布](https://dataxapi.com/zh/apis/douyin/videos/like_provinces/list/?ref=gh-douyin-api) | 查一条热门视频的点赞者省份分布，按 0 到 1 的比率返回，0.099876 约为 9.99%。 | $0.003 一次 | `douyin.videos.like_provinces.list` |
 | [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/?ref=gh-douyin-api) | 一次查最多 20 条视频或图文的作者和互动数据，逐个标明结果。只按成功的不同作品收费，有单次最低价。 | 每条 $0.00115，一次最多 $0.023 | `douyin.videos.batch.get` |
 | [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/?ref=gh-douyin-api) | 一次查最多 20 位作者的资料和粉丝数，逐个标明结果。只按成功的不同作者收费，有单次最低价。 | 每条 $0.00115，一次最多 $0.023 | `douyin.users.batch.get` |
 
@@ -341,4 +343,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 1de0c4eb5998179e、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-douyin-api) 为准。</sub>
